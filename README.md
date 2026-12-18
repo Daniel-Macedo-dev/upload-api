@@ -28,6 +28,7 @@ Requisitos: JDK 21, um MySQL acessível e credenciais AWS válidas para o bucket
 ```bash
 cd upload-api
 export DB_PASSWORD=...        # obrigatório
+export JWT_SECRET=...         # obrigatório (use uma string aleatória longa, com 32+ caracteres)
 ./mvnw spring-boot:run        # Windows: .\mvnw.cmd spring-boot:run
 ```
 
@@ -40,7 +41,7 @@ Variáveis lidas por `application.properties`:
 | `DB_URL` | `jdbc:mysql://localhost:3306/upload_db?...` | URL do banco |
 | `DB_USERNAME` | `upload_user` | usuário do banco |
 | `DB_PASSWORD` | sem padrão | senha do banco |
-| `JWT_SECRET` | valor de desenvolvimento no arquivo | chave de assinatura do JWT; defina uma própria fora do desenvolvimento |
+| `JWT_SECRET` | sem padrão | chave de assinatura do JWT (32+ caracteres) |
 | `JWT_EXPIRATION_MS` | `86400000` (24 h) | validade do token |
 | `S3_BUCKET_NAME` | `prints-jogos` | bucket de destino |
 | `S3_REGION` | `sa-east-1` | região do S3 |
